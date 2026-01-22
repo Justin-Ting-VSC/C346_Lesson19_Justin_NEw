@@ -13,12 +13,33 @@ const Edit = ({navigation, route}) => {
       <TextInput value= {pic} style={{borderWidth:1}} onChangeText={(text)=>setPic(text)}/>
       <Text> </Text>
 
-      <Button title='Update'
-      onPress={()=>{
-          
-        }
-      }
-      />
+        <Button
+            title="Update"
+            onPress={() => {
+                fetch(
+                    "https://onlinecardappwebservice-justin.onrender.com/updatecard/" +
+                    route.params.id,
+                    {
+                        method: "PUT",
+                        headers: {
+                            "Content-Type": "application/json",
+                        },
+                        body: JSON.stringify({
+                            card_name: name,
+                            card_pic: pic,
+                        }),
+                    }
+                )
+                    .then(response => response.json())
+                    .then(() => {
+                        navigation.navigate('Home');
+                    })
+                    .catch(() => {
+                        Alert.alert("Error", "Failed to update card");
+                    });
+            }}
+        />
+
       <Text> </Text>
       <Button title='Delete'
       onPress={()=>{
